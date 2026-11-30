@@ -1,0 +1,39 @@
+@prefix vg: <http://ejemplo.org/ontologia/videojuegos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+# ==============================================================================
+# 1. Alineación de Esquemas (Schema Alignment)
+# ==============================================================================
+# Equivalencias de clases (owl:equivalentClass): ambos vocabularios modelan
+# exactamente el mismo conjunto de recursos en el dominio.
+vg:Videojuego owl:equivalentClass schema:VideoGame , dbo:VideoGame .
+vg:Genero owl:equivalentClass dbo:Genre .
+
+# Subsumción (rdfs:subClassOf): NO se declara owl:equivalentClass porque
+# EstudioDesarrollador y Distribuidora son tipos especializados de Organization
+# (toda distribuidora es una organización, pero no toda organización es distribuidora).
+vg:EstudioDesarrollador rdfs:subClassOf schema:Organization .
+vg:Distribuidora rdfs:subClassOf schema:Organization .
+vg:Franquicia rdfs:subClassOf schema:CreativeWorkSeries .
+
+# Equivalencias de propiedades (owl:equivalentProperty)
+vg:esPublicadoPor owl:equivalentProperty schema:publisher .
+vg:estaDisponibleEn owl:equivalentProperty schema:gamePlatform .
+vg:titulo owl:equivalentProperty schema:name .
+
+# ==============================================================================
+# 2. Generación de Enlaces RDF de Identidad (owl:sameAs hacia Wikidata)
+# ==============================================================================
+# Cada URI de Wikidata fue verificada directamente en el repositorio de Wikidata
+# para garantizar que representa exactamente la misma entidad del mundo real.
+vg:TheLegendOfZeldaBOTW owl:sameAs wd:Q17185964 .
+vg:TheLegendOfZeldaTOTK owl:sameAs wd:Q64577191 .
+vg:EldenRing owl:sameAs wd:Q64826862 .
+vg:HollowKnight owl:sameAs wd:Q29300592 .
+vg:TheWitcher3 owl:sameAs wd:Q4267401 .
+vg:FromSoftware owl:sameAs wd:Q2414469 .
+vg:Nintendo owl:sameAs wd:Q8093 .

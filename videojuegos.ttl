@@ -1,0 +1,313 @@
+@prefix : <http://ejemplo.org/ontologia/videojuegos#> .
+@prefix vg: <http://ejemplo.org/ontologia/videojuegos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# ==============================================================================
+# Metadatos de la Ontología
+# ==============================================================================
+<http://ejemplo.org/ontologia/videojuegos> a owl:Ontology ;
+    rdfs:label "Ontología del Dominio de Videojuegos"@es ;
+    dc:title "Ontología de Catálogo Semántico de Videojuegos"@es ;
+    dc:creator "Marco Gabriel Macedo Torres, Favio Andre Solorzano Vilca, Roger Euclides Infa Sanchez" ;
+    dc:description "Ontología OWL 2 para representar videojuegos, estudios desarrolladores, distribuidoras, plataformas, géneros y franquicias."@es ;
+    owl:versionInfo "1.0.0" .
+
+# ==============================================================================
+# 1. Clases (6 entidades principales del dominio)
+# ==============================================================================
+vg:Videojuego a owl:Class ;
+    rdfs:label "Videojuego"@es ;
+    rdfs:comment "Obra interactiva central del dominio."@es .
+
+vg:EstudioDesarrollador a owl:Class ;
+    rdfs:label "Estudio Desarrollador"@es ;
+    rdfs:comment "Empresa o equipo encargado de crear y programar el videojuego."@es .
+
+vg:Distribuidora a owl:Class ;
+    rdfs:label "Distribuidora"@es ;
+    rdfs:comment "Compañía encargada de financiar, publicar y comercializar el título."@es .
+
+vg:Plataforma a owl:Class ;
+    rdfs:label "Plataforma"@es ;
+    rdfs:comment "Hardware o sistema operativo donde se ejecuta el videojuego."@es .
+
+vg:Genero a owl:Class ;
+    rdfs:label "Género"@es ;
+    rdfs:comment "Categoría temática o de jugabilidad."@es .
+
+vg:Franquicia a owl:Class ;
+    rdfs:label "Franquicia"@es ;
+    rdfs:comment "Saga o universo compartido al que pertenecen uno o varios videojuegos."@es .
+
+# ==============================================================================
+# 2. Propiedades de Objeto (Object Properties)
+# ==============================================================================
+vg:esDesarrolladoPor a owl:ObjectProperty ;
+    rdfs:label "es desarrollado por"@es ;
+    rdfs:domain vg:Videojuego ;
+    rdfs:range vg:EstudioDesarrollador .
+
+vg:esPublicadoPor a owl:ObjectProperty ;
+    rdfs:label "es publicado por"@es ;
+    rdfs:domain vg:Videojuego ;
+    rdfs:range vg:Distribuidora .
+
+vg:estaDisponibleEn a owl:ObjectProperty ;
+    rdfs:label "está disponible en"@es ;
+    rdfs:domain vg:Videojuego ;
+    rdfs:range vg:Plataforma .
+
+vg:perteneceAGenero a owl:ObjectProperty ;
+    rdfs:label "pertenece a género"@es ;
+    rdfs:domain vg:Videojuego ;
+    rdfs:range vg:Genero .
+
+vg:formaParteDe a owl:ObjectProperty ;
+    rdfs:label "forma parte de"@es ;
+    rdfs:domain vg:Videojuego ;
+    rdfs:range vg:Franquicia .
+
+vg:esSecuelaDe a owl:ObjectProperty , owl:IrreflexiveProperty , owl:AsymmetricProperty ;
+    rdfs:label "es secuela de"@es ;
+    rdfs:domain vg:Videojuego ;
+    rdfs:range vg:Videojuego .
+
+# ==============================================================================
+# 3. Propiedades de Datos (Datatype Properties)
+# ==============================================================================
+vg:titulo a owl:DatatypeProperty ;
+    rdfs:domain vg:Videojuego ;
+    rdfs:range xsd:string .
+
+vg:anioLanzamiento a owl:DatatypeProperty ;
+    rdfs:domain vg:Videojuego ;
+    rdfs:range xsd:integer .
+
+vg:clasificacionESRB a owl:DatatypeProperty ;
+    rdfs:domain vg:Videojuego ;
+    rdfs:range xsd:string .
+
+vg:puntuacionMetacritic a owl:DatatypeProperty ;
+    rdfs:domain vg:Videojuego ;
+    rdfs:range xsd:float .
+
+vg:nombreEstudio a owl:DatatypeProperty ;
+    rdfs:domain vg:EstudioDesarrollador ;
+    rdfs:range xsd:string .
+
+vg:paisOrigen a owl:DatatypeProperty ;
+    rdfs:domain vg:EstudioDesarrollador ;
+    rdfs:range xsd:string .
+
+vg:anioFundacion a owl:DatatypeProperty ;
+    rdfs:domain vg:EstudioDesarrollador ;
+    rdfs:range xsd:integer .
+
+vg:nombreDistribuidora a owl:DatatypeProperty ;
+    rdfs:domain vg:Distribuidora ;
+    rdfs:range xsd:string .
+
+vg:sedePrincipal a owl:DatatypeProperty ;
+    rdfs:domain vg:Distribuidora ;
+    rdfs:range xsd:string .
+
+vg:nombrePlataforma a owl:DatatypeProperty ;
+    rdfs:domain vg:Plataforma ;
+    rdfs:range xsd:string .
+
+vg:fabricante a owl:DatatypeProperty ;
+    rdfs:domain vg:Plataforma ;
+    rdfs:range xsd:string .
+
+vg:generacion a owl:DatatypeProperty ;
+    rdfs:domain vg:Plataforma ;
+    rdfs:range xsd:integer .
+
+vg:nombreGenero a owl:DatatypeProperty ;
+    rdfs:domain vg:Genero ;
+    rdfs:range xsd:string .
+
+vg:descripcion a owl:DatatypeProperty ;
+    rdfs:domain vg:Genero ;
+    rdfs:range xsd:string .
+
+vg:nombreFranquicia a owl:DatatypeProperty ;
+    rdfs:domain vg:Franquicia ;
+    rdfs:range xsd:string .
+
+vg:creador a owl:DatatypeProperty ;
+    rdfs:domain vg:Franquicia ;
+    rdfs:range xsd:string .
+
+# ==============================================================================
+# 4. Individuos: Estudios Desarrolladores
+# ==============================================================================
+vg:NintendoEPD a owl:NamedIndividual , vg:EstudioDesarrollador ;
+    rdfs:label "Nintendo EPD" ;
+    vg:nombreEstudio "Nintendo Entertainment Planning & Development" ;
+    vg:paisOrigen "Japón" ;
+    vg:anioFundacion 2015 .
+
+vg:FromSoftware a owl:NamedIndividual , vg:EstudioDesarrollador ;
+    rdfs:label "FromSoftware" ;
+    vg:nombreEstudio "FromSoftware, Inc." ;
+    vg:paisOrigen "Japón" ;
+    vg:anioFundacion 1986 .
+
+vg:TeamCherry a owl:NamedIndividual , vg:EstudioDesarrollador ;
+    rdfs:label "Team Cherry" ;
+    vg:nombreEstudio "Team Cherry" ;
+    vg:paisOrigen "Australia" ;
+    vg:anioFundacion 2014 .
+
+vg:CDProjektRed a owl:NamedIndividual , vg:EstudioDesarrollador ;
+    rdfs:label "CD Projekt Red" ;
+    vg:nombreEstudio "CD Projekt Red" ;
+    vg:paisOrigen "Polonia" ;
+    vg:anioFundacion 2002 .
+
+# ==============================================================================
+# 5. Individuos: Distribuidoras
+# ==============================================================================
+vg:Nintendo a owl:NamedIndividual , vg:Distribuidora ;
+    rdfs:label "Nintendo" ;
+    vg:nombreDistribuidora "Nintendo Co., Ltd." ;
+    vg:sedePrincipal "Kioto, Japón" .
+
+vg:BandaiNamco a owl:NamedIndividual , vg:Distribuidora ;
+    rdfs:label "Bandai Namco Entertainment" ;
+    vg:nombreDistribuidora "Bandai Namco Entertainment" ;
+    vg:sedePrincipal "Tokio, Japón" .
+
+vg:TeamCherryPub a owl:NamedIndividual , vg:Distribuidora ;
+    rdfs:label "Team Cherry (Autoedición)" ;
+    vg:nombreDistribuidora "Team Cherry" ;
+    vg:sedePrincipal "Adelaida, Australia" .
+
+vg:CDProjekt a owl:NamedIndividual , vg:Distribuidora ;
+    rdfs:label "CD Projekt" ;
+    vg:nombreDistribuidora "CD Projekt S.A." ;
+    vg:sedePrincipal "Varsovia, Polonia" .
+
+# ==============================================================================
+# 6. Individuos: Plataformas
+# ==============================================================================
+vg:NintendoSwitch a owl:NamedIndividual , vg:Plataforma ;
+    rdfs:label "Nintendo Switch" ;
+    vg:nombrePlataforma "Nintendo Switch" ;
+    vg:fabricante "Nintendo" ;
+    vg:generacion 8 .
+
+vg:PC a owl:NamedIndividual , vg:Plataforma ;
+    rdfs:label "PC" ;
+    vg:nombrePlataforma "Personal Computer" ;
+    vg:fabricante "Abierto" ;
+    vg:generacion 9 .
+
+vg:PlayStation5 a owl:NamedIndividual , vg:Plataforma ;
+    rdfs:label "PlayStation 5" ;
+    vg:nombrePlataforma "PlayStation 5" ;
+    vg:fabricante "Sony Interactive Entertainment" ;
+    vg:generacion 9 .
+
+# ==============================================================================
+# 7. Individuos: Géneros
+# ==============================================================================
+vg:AccionAventura a owl:NamedIndividual , vg:Genero ;
+    rdfs:label "Acción-Aventura"@es ;
+    vg:nombreGenero "Acción-Aventura" ;
+    vg:descripcion "Combina exploración, resolución de acertijos y combate en tiempo real."@es .
+
+vg:RPG a owl:NamedIndividual , vg:Genero ;
+    rdfs:label "RPG"@es ;
+    vg:nombreGenero "Juego de Rol (RPG)" ;
+    vg:descripcion "Centrado en la progresión del personaje, narrativa y toma de decisiones."@es .
+
+vg:Metroidvania a owl:NamedIndividual , vg:Genero ;
+    rdfs:label "Metroidvania"@es ;
+    vg:nombreGenero "Metroidvania" ;
+    vg:descripcion "Exploración no lineal en mapas interconectados con habilidades desbloqueables."@es .
+
+# ==============================================================================
+# 8. Individuos: Franquicias
+# ==============================================================================
+vg:TheLegendOfZelda a owl:NamedIndividual , vg:Franquicia ;
+    rdfs:label "The Legend of Zelda" ;
+    vg:nombreFranquicia "The Legend of Zelda" ;
+    vg:creador "Shigeru Miyamoto y Takashi Tezuka" .
+
+vg:TheWitcher a owl:NamedIndividual , vg:Franquicia ;
+    rdfs:label "The Witcher" ;
+    vg:nombreFranquicia "The Witcher" ;
+    vg:creador "Andrzej Sapkowski / CD Projekt Red" .
+
+# ==============================================================================
+# 9. Individuos: Videojuegos (5 títulos representativos)
+# ==============================================================================
+vg:TheLegendOfZeldaBOTW a owl:NamedIndividual , vg:Videojuego ;
+    rdfs:label "The Legend of Zelda: Breath of the Wild" ;
+    vg:titulo "The Legend of Zelda: Breath of the Wild" ;
+    vg:anioLanzamiento 2017 ;
+    vg:clasificacionESRB "E10+" ;
+    vg:puntuacionMetacritic "97.0"^^xsd:float ;
+    dc:description "Videojuego de acción-aventura en mundo abierto ambientado en Hyrule."@es ;
+    vg:esDesarrolladoPor vg:NintendoEPD ;
+    vg:esPublicadoPor vg:Nintendo ;
+    vg:estaDisponibleEn vg:NintendoSwitch ;
+    vg:perteneceAGenero vg:AccionAventura ;
+    vg:formaParteDe vg:TheLegendOfZelda .
+
+vg:TheLegendOfZeldaTOTK a owl:NamedIndividual , vg:Videojuego ;
+    rdfs:label "The Legend of Zelda: Tears of the Kingdom" ;
+    vg:titulo "The Legend of Zelda: Tears of the Kingdom" ;
+    vg:anioLanzamiento 2023 ;
+    vg:clasificacionESRB "E10+" ;
+    vg:puntuacionMetacritic "96.0"^^xsd:float ;
+    dc:description "Secuela directa de Breath of the Wild que expande Hyrule hacia los cielos y el subsuelo."@es ;
+    vg:esDesarrolladoPor vg:NintendoEPD ;
+    vg:esPublicadoPor vg:Nintendo ;
+    vg:estaDisponibleEn vg:NintendoSwitch ;
+    vg:perteneceAGenero vg:AccionAventura ;
+    vg:formaParteDe vg:TheLegendOfZelda ;
+    vg:esSecuelaDe vg:TheLegendOfZeldaBOTW .
+
+vg:EldenRing a owl:NamedIndividual , vg:Videojuego ;
+    rdfs:label "Elden Ring" ;
+    vg:titulo "Elden Ring" ;
+    vg:anioLanzamiento 2022 ;
+    vg:clasificacionESRB "M" ;
+    vg:puntuacionMetacritic "96.0"^^xsd:float ;
+    dc:description "RPG de acción en mundo abierto ambientado en las Tierras Intermedias."@es ;
+    vg:esDesarrolladoPor vg:FromSoftware ;
+    vg:esPublicadoPor vg:BandaiNamco ;
+    vg:estaDisponibleEn vg:PC , vg:PlayStation5 ;
+    vg:perteneceAGenero vg:RPG .
+
+vg:HollowKnight a owl:NamedIndividual , vg:Videojuego ;
+    rdfs:label "Hollow Knight" ;
+    vg:titulo "Hollow Knight" ;
+    vg:anioLanzamiento 2017 ;
+    vg:clasificacionESRB "E10+" ;
+    vg:puntuacionMetacritic "90.0"^^xsd:float ;
+    dc:description "Aventura metroidvania en 2D ambientada en el reino subterráneo de Hallownest."@es ;
+    vg:esDesarrolladoPor vg:TeamCherry ;
+    vg:esPublicadoPor vg:TeamCherryPub ;
+    vg:estaDisponibleEn vg:PC , vg:NintendoSwitch ;
+    vg:perteneceAGenero vg:Metroidvania , vg:AccionAventura .
+
+vg:TheWitcher3 a owl:NamedIndividual , vg:Videojuego ;
+    rdfs:label "The Witcher 3: Wild Hunt" ;
+    vg:titulo "The Witcher 3: Wild Hunt" ;
+    vg:anioLanzamiento 2015 ;
+    vg:clasificacionESRB "M" ;
+    vg:puntuacionMetacritic "93.0"^^xsd:float ;
+    dc:description "RPG de mundo abierto protagonizado por el brujo Geralt de Rivia."@es ;
+    vg:esDesarrolladoPor vg:CDProjektRed ;
+    vg:esPublicadoPor vg:CDProjekt ;
+    vg:estaDisponibleEn vg:PC , vg:PlayStation5 , vg:NintendoSwitch ;
+    vg:perteneceAGenero vg:RPG ;
+    vg:formaParteDe vg:TheWitcher .

@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:vg="http://ejemplo.org/ontologia/videojuegos#"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#titulo">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#HollowKnight">
+    <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:label>Hollow Knight</rdfs:label>
+    <vg:titulo>Hollow Knight</vg:titulo>
+    <vg:anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2017</vg:anioLanzamiento>
+    <vg:clasificacionESRB>E10+</vg:clasificacionESRB>
+    <vg:puntuacionMetacritic rdf:datatype="http://www.w3.org/2001/XMLSchema#float">90.0</vg:puntuacionMetacritic>
+    <dc:description xml:lang="es">Aventura metroidvania en 2D ambientada en el reino subterráneo de Hallownest.</dc:description>
+    <vg:esDesarrolladoPor>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#TeamCherry">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#EstudioDesarrollador"/>
+        <rdfs:label>Team Cherry</rdfs:label>
+        <vg:nombreEstudio>Team Cherry</vg:nombreEstudio>
+        <vg:paisOrigen>Australia</vg:paisOrigen>
+        <vg:anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2014</vg:anioFundacion>
+      </owl:NamedIndividual>
+    </vg:esDesarrolladoPor>
+    <vg:esPublicadoPor>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#TeamCherryPub">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Distribuidora"/>
+        <rdfs:label>Team Cherry (Autoedición)</rdfs:label>
+        <vg:nombreDistribuidora>Team Cherry</vg:nombreDistribuidora>
+        <vg:sedePrincipal>Adelaida, Australia</vg:sedePrincipal>
+      </owl:NamedIndividual>
+    </vg:esPublicadoPor>
+    <vg:estaDisponibleEn>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#PC">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Plataforma"/>
+        <rdfs:label>PC</rdfs:label>
+        <vg:nombrePlataforma>Personal Computer</vg:nombrePlataforma>
+        <vg:fabricante>Abierto</vg:fabricante>
+        <vg:generacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</vg:generacion>
+      </owl:NamedIndividual>
+    </vg:estaDisponibleEn>
+    <vg:estaDisponibleEn>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#NintendoSwitch">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Plataforma"/>
+        <rdfs:label>Nintendo Switch</rdfs:label>
+        <vg:nombrePlataforma>Nintendo Switch</vg:nombrePlataforma>
+        <vg:fabricante>Nintendo</vg:fabricante>
+        <vg:generacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</vg:generacion>
+      </owl:NamedIndividual>
+    </vg:estaDisponibleEn>
+    <vg:perteneceAGenero>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#Metroidvania">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Genero"/>
+        <rdfs:label xml:lang="es">Metroidvania</rdfs:label>
+        <vg:nombreGenero>Metroidvania</vg:nombreGenero>
+        <vg:descripcion xml:lang="es">Exploración no lineal en mapas interconectados con habilidades desbloqueables.</vg:descripcion>
+      </owl:NamedIndividual>
+    </vg:perteneceAGenero>
+    <vg:perteneceAGenero>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#AccionAventura">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Genero"/>
+        <rdfs:label xml:lang="es">Acción-Aventura</rdfs:label>
+        <vg:nombreGenero>Acción-Aventura</vg:nombreGenero>
+        <vg:descripcion xml:lang="es">Combina exploración, resolución de acertijos y combate en tiempo real.</vg:descripcion>
+      </owl:NamedIndividual>
+    </vg:perteneceAGenero>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#TheWitcher3">
+    <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:label>The Witcher 3: Wild Hunt</rdfs:label>
+    <vg:titulo>The Witcher 3: Wild Hunt</vg:titulo>
+    <vg:anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</vg:anioLanzamiento>
+    <vg:clasificacionESRB>M</vg:clasificacionESRB>
+    <vg:puntuacionMetacritic rdf:datatype="http://www.w3.org/2001/XMLSchema#float">93.0</vg:puntuacionMetacritic>
+    <dc:description xml:lang="es">RPG de mundo abierto protagonizado por el brujo Geralt de Rivia.</dc:description>
+    <vg:esDesarrolladoPor>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#CDProjektRed">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#EstudioDesarrollador"/>
+        <rdfs:label>CD Projekt Red</rdfs:label>
+        <vg:nombreEstudio>CD Projekt Red</vg:nombreEstudio>
+        <vg:paisOrigen>Polonia</vg:paisOrigen>
+        <vg:anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2002</vg:anioFundacion>
+      </owl:NamedIndividual>
+    </vg:esDesarrolladoPor>
+    <vg:esPublicadoPor>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#CDProjekt">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Distribuidora"/>
+        <rdfs:label>CD Projekt</rdfs:label>
+        <vg:nombreDistribuidora>CD Projekt S.A.</vg:nombreDistribuidora>
+        <vg:sedePrincipal>Varsovia, Polonia</vg:sedePrincipal>
+      </owl:NamedIndividual>
+    </vg:esPublicadoPor>
+    <vg:estaDisponibleEn rdf:resource="http://ejemplo.org/ontologia/videojuegos#PC"/>
+    <vg:estaDisponibleEn>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#PlayStation5">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Plataforma"/>
+        <rdfs:label>PlayStation 5</rdfs:label>
+        <vg:nombrePlataforma>PlayStation 5</vg:nombrePlataforma>
+        <vg:fabricante>Sony Interactive Entertainment</vg:fabricante>
+        <vg:generacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</vg:generacion>
+      </owl:NamedIndividual>
+    </vg:estaDisponibleEn>
+    <vg:estaDisponibleEn rdf:resource="http://ejemplo.org/ontologia/videojuegos#NintendoSwitch"/>
+    <vg:perteneceAGenero>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#RPG">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Genero"/>
+        <rdfs:label xml:lang="es">RPG</rdfs:label>
+        <vg:nombreGenero>Juego de Rol (RPG)</vg:nombreGenero>
+        <vg:descripcion xml:lang="es">Centrado en la progresión del personaje, narrativa y toma de decisiones.</vg:descripcion>
+      </owl:NamedIndividual>
+    </vg:perteneceAGenero>
+    <vg:formaParteDe>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#TheWitcher">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Franquicia"/>
+        <rdfs:label>The Witcher</rdfs:label>
+        <vg:nombreFranquicia>The Witcher</vg:nombreFranquicia>
+        <vg:creador>Andrzej Sapkowski / CD Projekt Red</vg:creador>
+      </owl:NamedIndividual>
+    </vg:formaParteDe>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#estaDisponibleEn">
+    <rdfs:label xml:lang="es">está disponible en</rdfs:label>
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/ontologia/videojuegos#Plataforma"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#EldenRing">
+    <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:label>Elden Ring</rdfs:label>
+    <vg:titulo>Elden Ring</vg:titulo>
+    <vg:anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</vg:anioLanzamiento>
+    <vg:clasificacionESRB>M</vg:clasificacionESRB>
+    <vg:puntuacionMetacritic rdf:datatype="http://www.w3.org/2001/XMLSchema#float">96.0</vg:puntuacionMetacritic>
+    <dc:description xml:lang="es">RPG de acción en mundo abierto ambientado en las Tierras Intermedias.</dc:description>
+    <vg:esDesarrolladoPor>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#FromSoftware">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#EstudioDesarrollador"/>
+        <rdfs:label>FromSoftware</rdfs:label>
+        <vg:nombreEstudio>FromSoftware, Inc.</vg:nombreEstudio>
+        <vg:paisOrigen>Japón</vg:paisOrigen>
+        <vg:anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1986</vg:anioFundacion>
+      </owl:NamedIndividual>
+    </vg:esDesarrolladoPor>
+    <vg:esPublicadoPor>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#BandaiNamco">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Distribuidora"/>
+        <rdfs:label>Bandai Namco Entertainment</rdfs:label>
+        <vg:nombreDistribuidora>Bandai Namco Entertainment</vg:nombreDistribuidora>
+        <vg:sedePrincipal>Tokio, Japón</vg:sedePrincipal>
+      </owl:NamedIndividual>
+    </vg:esPublicadoPor>
+    <vg:estaDisponibleEn rdf:resource="http://ejemplo.org/ontologia/videojuegos#PC"/>
+    <vg:estaDisponibleEn rdf:resource="http://ejemplo.org/ontologia/videojuegos#PlayStation5"/>
+    <vg:perteneceAGenero rdf:resource="http://ejemplo.org/ontologia/videojuegos#RPG"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#esSecuelaDe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+    <rdfs:label xml:lang="es">es secuela de</rdfs:label>
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#TheLegendOfZeldaTOTK">
+    <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:label>The Legend of Zelda: Tears of the Kingdom</rdfs:label>
+    <vg:titulo>The Legend of Zelda: Tears of the Kingdom</vg:titulo>
+    <vg:anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</vg:anioLanzamiento>
+    <vg:clasificacionESRB>E10+</vg:clasificacionESRB>
+    <vg:puntuacionMetacritic rdf:datatype="http://www.w3.org/2001/XMLSchema#float">96.0</vg:puntuacionMetacritic>
+    <dc:description xml:lang="es">Secuela directa de Breath of the Wild que expande Hyrule hacia los cielos y el subsuelo.</dc:description>
+    <vg:esDesarrolladoPor>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#NintendoEPD">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#EstudioDesarrollador"/>
+        <rdfs:label>Nintendo EPD</rdfs:label>
+        <vg:nombreEstudio>Nintendo Entertainment Planning &amp; Development</vg:nombreEstudio>
+        <vg:paisOrigen>Japón</vg:paisOrigen>
+        <vg:anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</vg:anioFundacion>
+      </owl:NamedIndividual>
+    </vg:esDesarrolladoPor>
+    <vg:esPublicadoPor>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#Nintendo">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Distribuidora"/>
+        <rdfs:label>Nintendo</rdfs:label>
+        <vg:nombreDistribuidora>Nintendo Co., Ltd.</vg:nombreDistribuidora>
+        <vg:sedePrincipal>Kioto, Japón</vg:sedePrincipal>
+      </owl:NamedIndividual>
+    </vg:esPublicadoPor>
+    <vg:estaDisponibleEn rdf:resource="http://ejemplo.org/ontologia/videojuegos#NintendoSwitch"/>
+    <vg:perteneceAGenero rdf:resource="http://ejemplo.org/ontologia/videojuegos#AccionAventura"/>
+    <vg:formaParteDe>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#TheLegendOfZelda">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Franquicia"/>
+        <rdfs:label>The Legend of Zelda</rdfs:label>
+        <vg:nombreFranquicia>The Legend of Zelda</vg:nombreFranquicia>
+        <vg:creador>Shigeru Miyamoto y Takashi Tezuka</vg:creador>
+      </owl:NamedIndividual>
+    </vg:formaParteDe>
+    <vg:esSecuelaDe>
+      <owl:NamedIndividual rdf:about="http://ejemplo.org/ontologia/videojuegos#TheLegendOfZeldaBOTW">
+        <rdf:type rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+        <rdfs:label>The Legend of Zelda: Breath of the Wild</rdfs:label>
+        <vg:titulo>The Legend of Zelda: Breath of the Wild</vg:titulo>
+        <vg:anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2017</vg:anioLanzamiento>
+        <vg:clasificacionESRB>E10+</vg:clasificacionESRB>
+        <vg:puntuacionMetacritic rdf:datatype="http://www.w3.org/2001/XMLSchema#float">97.0</vg:puntuacionMetacritic>
+        <dc:description xml:lang="es">Videojuego de acción-aventura en mundo abierto ambientado en Hyrule.</dc:description>
+        <vg:esDesarrolladoPor rdf:resource="http://ejemplo.org/ontologia/videojuegos#NintendoEPD"/>
+        <vg:esPublicadoPor rdf:resource="http://ejemplo.org/ontologia/videojuegos#Nintendo"/>
+        <vg:estaDisponibleEn rdf:resource="http://ejemplo.org/ontologia/videojuegos#NintendoSwitch"/>
+        <vg:perteneceAGenero rdf:resource="http://ejemplo.org/ontologia/videojuegos#AccionAventura"/>
+        <vg:formaParteDe rdf:resource="http://ejemplo.org/ontologia/videojuegos#TheLegendOfZelda"/>
+      </owl:NamedIndividual>
+    </vg:esSecuelaDe>
+  </owl:NamedIndividual>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#clasificacionESRB">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#nombreEstudio">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#EstudioDesarrollador"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#nombreGenero">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Genero"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#perteneceAGenero">
+    <rdfs:label xml:lang="es">pertenece a género</rdfs:label>
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/ontologia/videojuegos#Genero"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#nombreFranquicia">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Franquicia"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#generacion">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Plataforma"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#esPublicadoPor">
+    <rdfs:label xml:lang="es">es publicado por</rdfs:label>
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/ontologia/videojuegos#Distribuidora"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#formaParteDe">
+    <rdfs:label xml:lang="es">forma parte de</rdfs:label>
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/ontologia/videojuegos#Franquicia"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#esDesarrolladoPor">
+    <rdfs:label xml:lang="es">es desarrollado por</rdfs:label>
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/ontologia/videojuegos#EstudioDesarrollador"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#anioLanzamiento">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#puntuacionMetacritic">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Videojuego"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#nombreDistribuidora">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Distribuidora"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#creador">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Franquicia"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#paisOrigen">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#EstudioDesarrollador"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#nombrePlataforma">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Plataforma"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:Ontology rdf:about="http://ejemplo.org/ontologia/videojuegos">
+    <rdfs:label xml:lang="es">Ontología del Dominio de Videojuegos</rdfs:label>
+    <dc:title xml:lang="es">Ontología de Catálogo Semántico de Videojuegos</dc:title>
+    <dc:creator>Marco Gabriel Macedo Torres, Favio Andre Solorzano Vilca, Roger Euclides Infa Sanchez</dc:creator>
+    <dc:description xml:lang="es">Ontología OWL 2 para representar videojuegos, estudios desarrolladores, distribuidoras, plataformas, géneros y franquicias.</dc:description>
+    <owl:versionInfo>1.0.0</owl:versionInfo>
+  </owl:Ontology>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#descripcion">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Genero"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#fabricante">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Plataforma"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#anioFundacion">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#EstudioDesarrollador"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://ejemplo.org/ontologia/videojuegos#sedePrincipal">
+    <rdfs:domain rdf:resource="http://ejemplo.org/ontologia/videojuegos#Distribuidora"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="http://ejemplo.org/ontologia/videojuegos#Genero">
+    <rdfs:label xml:lang="es">Género</rdfs:label>
+    <rdfs:comment xml:lang="es">Categoría temática o de jugabilidad.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://ejemplo.org/ontologia/videojuegos#Franquicia">
+    <rdfs:label xml:lang="es">Franquicia</rdfs:label>
+    <rdfs:comment xml:lang="es">Saga o universo compartido al que pertenecen uno o varios videojuegos.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://ejemplo.org/ontologia/videojuegos#Plataforma">
+    <rdfs:label xml:lang="es">Plataforma</rdfs:label>
+    <rdfs:comment xml:lang="es">Hardware o sistema operativo donde se ejecuta el videojuego.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://ejemplo.org/ontologia/videojuegos#Videojuego">
+    <rdfs:label xml:lang="es">Videojuego</rdfs:label>
+    <rdfs:comment xml:lang="es">Obra interactiva central del dominio.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://ejemplo.org/ontologia/videojuegos#EstudioDesarrollador">
+    <rdfs:label xml:lang="es">Estudio Desarrollador</rdfs:label>
+    <rdfs:comment xml:lang="es">Empresa o equipo encargado de crear y programar el videojuego.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://ejemplo.org/ontologia/videojuegos#Distribuidora">
+    <rdfs:label xml:lang="es">Distribuidora</rdfs:label>
+    <rdfs:comment xml:lang="es">Compañía encargada de financiar, publicar y comercializar el título.</rdfs:comment>
+  </owl:Class>
+</rdf:RDF>
