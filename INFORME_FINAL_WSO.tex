@@ -1,0 +1,474 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xurl}
+\sloppy
+\setlength{\emergencystretch}{3em}
+
+\definecolor{BlueDark}{HTML}{111827}
+\definecolor{BlueMain}{HTML}{1F2937}
+\definecolor{TextGray}{HTML}{374151}
+\definecolor{CodeBg}{HTML}{F9FAFB}
+\definecolor{RuleGray}{HTML}{D1D5DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=BlueDark,
+  urlcolor=BlueMain,
+  pdftitle={Informe Final - Catalogo Semantico de Videojuegos},
+  pdfauthor={Marco Gabriel Macedo Torres, Favio Andre Solorzano Vilca, Roger Euclides Infa Sanchez}
+}
+
+\titleformat{\section}
+  {\large\bfseries\color{BlueDark}}
+  {\thesection.}{0.5em}{}
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{BlueMain}}
+  {\thesubsection}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{TextGray}Universidad La Salle -- Web Sem\'antica y Ontolog\'ias}
+\fancyhead[R]{\small\color{BlueMain}Proyecto Final}
+\fancyfoot[C]{\small\color{TextGray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{RuleGray},
+  breaklines=true,
+  columns=fullflexible,
+  xleftmargin=0.4em,
+  xrightmargin=0.4em,
+  aboveskip=0.5em,
+  belowskip=0.5em
+}
+
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ================= 1. PORTADA =================
+\begin{titlepage}
+  \centering
+  \vspace*{0.5cm}
+  \includegraphics[width=4.8cm]{capturas/logo_lasalle.png}\\[0.55cm]
+  {\Large\bfseries\color{BlueDark} UNIVERSIDAD LA SALLE -- AREQUIPA}\\[0.2cm]
+  {\normalsize\color{TextGray} Facultad de Ingenier\'ia y Arquitectura -- Carrera Profesional de Ingenier\'ia de Software}\\[0.15cm]
+  {\normalsize\color{BlueMain}\bfseries Curso: Web Sem\'antica y Ontolog\'ias (Examen Final -- Octavo Semestre)}
+
+  \vspace{1.5cm}
+  {\color{BlueMain}\rule{\textwidth}{1.5pt}}\\[0.55cm]
+  {\LARGE\bfseries\color{BlueDark} Cat\'alogo Sem\'antico de Videojuegos}\\[0.35cm]
+  {\large\color{TextGray} Aplicaci\'on Web basada en Ontolog\'ia OWL 2, Grafo RDF/Turtle,\\Consultas SPARQL, Alineaci\'on de Esquemas e Integraci\'on en Vivo con Wikidata}\\[0.45cm]
+  {\color{BlueMain}\rule{\textwidth}{1.5pt}}
+
+  \vspace{1.8cm}
+  \begin{tabular}{rl}
+    \textbf{Integrantes:} & Marco Gabriel Macedo Torres \\
+                          & Favio Andre Solorzano Vilca \\
+                          & Roger Euclides Infa Sanchez \\[0.35cm]
+    \textbf{Docente:} & Josue Miguel Flores Parra \\[0.25cm]
+    \textbf{Repositorio GitHub:} & \small\url{https://github.com/rogerinfas/proyecto-final-web-semantica} \\
+  \end{tabular}
+
+  \vfill
+  {\normalsize\color{TextGray} Arequipa, Per\'u -- 2026}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ================= 2. INTRODUCCION =================
+\section{Introducci\'on}
+
+El presente informe describe el dise\~no, implementaci\'on y validaci\'on de una aplicaci\'on web sem\'antica aplicada al dominio de los \textbf{videojuegos}. El proyecto integra los fundamentos te\'oricos y pr\'acticos del curso de \emph{Web Sem\'antica y Ontolog\'ias}: modelado formal mediante una ontolog\'ia \textbf{OWL 2}, representaci\'on de datos en \textbf{RDF} usando el formato \textbf{Turtle (.ttl)}, alineaci\'on de esquemas con vocabularios est\'andar (\emph{Schema.org} y \emph{DBpedia}), vinculaci\'on de entidades hacia \textbf{Wikidata} mediante \texttt{owl:sameAs}, recuperaci\'on de conocimiento con \textbf{SPARQL} y consumo en tiempo real de una fuente externa a trav\'es del \emph{endpoint} SPARQL oficial de Wikidata.
+
+A diferencia de un cat\'alogo convencional basado \'unicamente en tablas relacionales aisladas, este sistema representa expl\'icitamente el significado de cada entidad y sus relaciones sem\'anticas, permitiendo cruzar datos propios con conocimiento abierto global (Linked Open Data) desde una interfaz web interactiva construida con \textbf{Python (RDFLib)} y \textbf{React}.
+
+% ================= 3. DESCRIPCION DEL PROBLEMA =================
+\section{Descripci\'on del Problema}
+
+En la industria de los videojuegos, la informaci\'on sobre t\'itulos, estudios desarrolladores, empresas distribuidoras, plataformas, g\'eneros y sagas suele estar dispersa en portales independientes, tiendas digitales y wikis con estructuras incompatibles. Esto provoca tres problemas concretos:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=0.25em]
+  \item \textbf{Falta de interoperabilidad sem\'antica:} Cada sitio nombra los atributos de forma distinta (por ejemplo, \emph{developer}, \emph{studio} o \emph{estudio}), dificultando cruzar o reutilizar datos entre fuentes.
+  \item \textbf{P\'erdida de relaciones ricas:} Las listas planas no expresan de manera formal relaciones como ``un juego es secuela directa de otro'' o ``un estudio pertenece a un pa\'is y desarroll\'o varios t\'itulos multiplataforma''.
+  \item \textbf{Datos incompletos o desactualizados:} Un cat\'alogo local cerrado carece de metadatos enciclop\'edicos externos (como directores, compositores, fechas exactas de lanzamiento o premios oficiales), los cuales ya existen en grafos abiertos como Wikidata.
+\end{itemize}
+
+Por ello, se plantea desarrollar una soluci\'on basada en Web Sem\'antica que estructure el conocimiento del dominio mediante una ontolog\'ia formal, permita realizar consultas expresivas con SPARQL y se enriquezca autom\'aticamente con Wikidata mediante enlaces \texttt{owl:sameAs}.
+
+% ================= 4. OBJETIVOS =================
+\section{Objetivo General y Objetivos Espec\'ificos}
+
+\subsection{Objetivo General}
+Dise\~nar e implementar una aplicaci\'on web funcional que utilice ontolog\'ias OWL 2, grafos RDF, consultas SPARQL y mecanismos de alineaci\'on e interoperabilidad para representar, consultar e integrar informaci\'on del dominio de videojuegos con datos externos en tiempo real provenientes de Wikidata.
+
+\subsection{Objetivos Espec\'ificos}
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.25em]
+  \item Dise\~nar e implementar una ontolog\'ia OWL 2 coherente (compatible con Prot\'eg\'e) con al menos 5 clases, propiedades de objeto, propiedades de datos y restricciones sem\'anticas.
+  \item Representar un conjunto representativo de recursos e instancias del dominio en formato RDF/Turtle (\texttt{videojuegos.ttl}) utilizando URI consistentes.
+  \item Aplicar alineaci\'on de esquemas (\texttt{owl:equivalentClass}, \texttt{owl:equivalentProperty}, \texttt{rdfs:subClassOf}) y vinculaci\'on de entidades (\texttt{owl:sameAs}) con justificaci\'on sem\'antica rigurosa.
+  \item Implementar al menos 4 consultas SPARQL (alcanzando 6 consultas que cubren \texttt{SELECT}, \texttt{FILTER}, \texttt{OPTIONAL}, \texttt{GROUP BY}, \texttt{UNION}, \texttt{ASK} y \texttt{CONSTRUCT}).
+  \item Consumir el \emph{endpoint} SPARQL de Wikidata en tiempo real y evidenciar en una aplicaci\'on web React + Python la fusi\'on entre los datos locales y externos.
+\end{enumerate}
+
+% ================= 5. ALCANCE =================
+\section{Alcance del Proyecto}
+
+El proyecto abarca el ciclo completo de ingenier\'ia sem\'antica:
+\begin{itemize}[leftmargin=1.4em, itemsep=0.2em]
+  \item \textbf{Capa de Conocimiento:} Ontolog\'ia \texttt{videojuegos.owl} / \texttt{videojuegos.ttl} (6 clases, 6 propiedades de objeto, 16 propiedades de datos, 21 individuos) y archivo de alineaci\'on \texttt{enlaces\_alineacion.ttl} (16 triples de alineaci\'on e identidad, 270 triples totales).
+  \item \textbf{Capa de Consultas:} 6 archivos SPARQL independientes en \texttt{queries/*.sparql} ejecutables tanto por consola (\texttt{prueba\_rdflib.py}) como desde el editor web interactivo.
+  \item \textbf{Capa de Integraci\'on Externa:} Consulta din\'amica al \emph{endpoint} SPARQL de Wikidata (\url{https://query.wikidata.org/sparql}) sin necesidad de claves API privadas, recuperando descripci\'on en espa\~nol, fecha de publicaci\'on, directores, compositores, sitio web oficial y premios.
+  \item \textbf{Capa de Presentaci\'on:} Aplicaci\'on web en React (Vite) conectada a un servidor HTTP en Python (\texttt{backend/app.py}) con 4 vistas interactivas.
+\end{itemize}
+
+\textbf{Limitaciones:} La aplicaci\'on opera sobre un cat\'alogo curado de 5 videojuegos emblem\'aticos (con sus 16 entidades relacionadas) pensado para demostrar interoperabilidad sem\'antica; no pretende indexar bases masivas comerciales ni requiere despliegue en servidores externos.
+
+% ================= 6. ARQUITECTURA =================
+\section{Dise\~no de la Soluci\'on y Arquitectura}
+
+La soluci\'on sigue una arquitectura desacoplada en tres capas claras:
+
+\begin{lstlisting}
+proyecto-final-web-semantica/
+|-- videojuegos.ttl / videojuegos.owl  # Ontologia OWL 2 + individuos RDF
+|-- enlaces_alineacion.ttl              # Schema Alignment + owl:sameAs (Wikidata)
+|-- queries/                            # 6 consultas SPARQL (.sparql)
+|-- backend/app.py                      # Servidor Python (RDFLib + Requests + API REST)
+|-- frontend/                           # Aplicacion web React + Vite (4 pestanas)
+|-- prueba_rdflib.py                    # Script de validacion y consultas por consola
+`-- requirements.txt                    # Dependencias: rdflib, requests
+\end{lstlisting}
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.2em]
+  \item \textbf{Capa de Datos Sem\'anticos (RDF/OWL):} Al iniciar, el backend carga \texttt{videojuegos.ttl} y \texttt{enlaces\_alineacion.ttl} en un grafo unificado \texttt{rdflib.Graph} en memoria.
+  \item \textbf{Capa de Servicios (Backend Python):} Expone rutas JSON (\texttt{/api/summary}, \texttt{/api/games}, \texttt{/api/queries}, \texttt{/api/sparql} y \texttt{/api/external?id=...}). Cuando recibe una petici\'on de integraci\'on externa, extrae la URI \texttt{owl:sameAs} del grafo local y consulta en vivo a Wikidata mediante HTTP GET.
+  \item \textbf{Capa de Interfaz (Frontend React):} Consume las rutas del backend y presenta cuatro m\'odulos: Cat\'alogo RDF, Motor SPARQL interactivo, Integraci\'on en vivo con Wikidata y Explorador de Ontolog\'ia y Alineaci\'on.
+\end{enumerate}
+
+% ================= 7. ONTOLOGIA =================
+\section{Dise\~no e Implementaci\'on de la Ontolog\'ia}
+
+La ontolog\'ia fue modelada bajo el est\'andar \textbf{OWL 2} en el espacio de nombres base \nolinkurl{http://ejemplo.org/ontologia/videojuegos#} (prefijo \texttt{vg:}) y validada en formato RDF/XML (\texttt{videojuegos.owl}) para compatibilidad total con \textbf{Prot\'eg\'e}.
+
+\subsection{Justificaci\'on detallada de las Clases OWL (6 clases)}
+Se definieron seis clases disjuntas conceptualmente para separar el producto digital de sus actores y taxonom\'ias:
+
+\begin{table}[ht!]
+\centering
+\caption{Clases definidas en la ontolog\'ia OWL 2 y su prop\'osito en el dominio.}
+\vspace{0.25em}
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Clase OWL} & \textbf{Prop\'osito y justificaci\'on sem\'antica} \\
+\midrule
+\texttt{vg:Videojuego} & Entidad central del grafo. Representa una obra interactiva publicada (ej. \emph{Elden Ring}). Centraliza los enlaces hacia estudio, distribuidora, plataformas, g\'eneros y franquicia. \\
+\texttt{vg:EstudioDesarrollador} & Equipo t\'ecnico que dise\~na y programa el videojuego (ej. \emph{FromSoftware}). Se separa de la distribuidora porque en la industria un estudio puede trabajar con distintas editoras. \\
+\texttt{vg:Distribuidora} & Compa\~n\'ia responsable del financiamiento, marketing y distribuci\'on comercial (ej. \emph{Bandai Namco}). Permite modelar casos de autoedici\'on frente a distribuci\'on externa. \\
+\texttt{vg:Plataforma} & Hardware o entorno de ejecuci\'on del juego (ej. \emph{Nintendo Switch}, \emph{PC}, \emph{PlayStation 5}), con fabricante y generaci\'on. \\
+\texttt{vg:Genero} & Categor\'ia de jugabilidad (\emph{Acci\'on-Aventura}, \emph{RPG}, \emph{Metroidvania}). Un videojuego puede pertenecer a m\'ultiples g\'eneros simult\'aneamente. \\
+\texttt{vg:Franquicia} & Universo o saga compartida a la que pertenecen m\'ultiples entregas (ej. \emph{The Legend of Zelda}, \emph{The Witcher}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Propiedades de Objeto (\texttt{owl:ObjectProperty})}
+Las propiedades de objeto establecen relaciones sem\'anticas dirigidas (\texttt{rdfs:domain} $\rightarrow$ \texttt{rdfs:range}) entre individuos de las clases anteriores:
+
+\begin{table}[ht!]
+\centering
+\caption{Propiedades de objeto, restricciones de dominio/rango y caracter\'isticas OWL.}
+\vspace{0.25em}
+\small
+\begin{tabularx}{\textwidth}{l l l >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Propiedad} & \textbf{Dominio} & \textbf{Rango} & \textbf{Sem\'antica y caracter\'isticas} \\
+\midrule
+\texttt{vg:esDesarrolladoPor} & \texttt{Videojuego} & \texttt{EstudioDesarrollador} & Vincula el t\'itulo con su estudio creador. \\
+\texttt{vg:esPublicadoPor} & \texttt{Videojuego} & \texttt{Distribuidora} & Asocia el t\'itulo con su empresa editora. \\
+\texttt{vg:estaDisponibleEn} & \texttt{Videojuego} & \texttt{Plataforma} & Cardinalidad N:M; permite listar todas las consolas o sistemas soportados. \\
+\texttt{vg:perteneceAGenero} & \texttt{Videojuego} & \texttt{Genero} & Clasificaci\'on tem\'atica m\'ultiple (ej. \emph{Hollow Knight} es \emph{Metroidvania} y \emph{Acci\'on-Aventura}). \\
+\texttt{vg:formaParteDe} & \texttt{Videojuego} & \texttt{Franquicia} & Relaci\'on opcional (t\'itulos independientes como \emph{Elden Ring} no tienen saga asociada). \\
+\texttt{vg:esSecuelaDe} & \texttt{Videojuego} & \texttt{Videojuego} & Declarada como \texttt{owl:IrreflexiveProperty} y \texttt{owl:AsymmetricProperty}: un juego no puede ser secuela de s\'i mismo ni de su propia secuela. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Propiedades de Datos (\texttt{owl:DatatypeProperty}) e Individuos}
+Se implementaron \textbf{16 propiedades de datos} fuertemente tipadas con XML Schema (\texttt{xsd:string}, \texttt{xsd:integer}, \texttt{xsd:float}):
+\begin{itemize}[leftmargin=1.4em, itemsep=0.15em]
+  \item En \texttt{vg:Videojuego}: \texttt{titulo} (\texttt{xsd:string}), \texttt{anioLanzamiento} (\texttt{xsd:integer}), \texttt{clasificacionESRB} (\texttt{xsd:string}) y \texttt{puntuacionMetacritic} (\texttt{xsd:float}).
+  \item En \texttt{vg:EstudioDesarrollador}: \texttt{nombreEstudio}, \texttt{paisOrigen} (\texttt{xsd:string}) y \texttt{anioFundacion} (\texttt{xsd:integer}).
+  \item En \texttt{vg:Distribuidora}: \texttt{nombreDistribuidora} y \texttt{sedePrincipal} (\texttt{xsd:string}).
+  \item En \texttt{vg:Plataforma}: \texttt{nombrePlataforma}, \texttt{fabricante} (\texttt{xsd:string}) y \texttt{generacion} (\texttt{xsd:integer}).
+  \item En \texttt{vg:Genero} y \texttt{vg:Franquicia}: \texttt{nombreGenero}, \texttt{descripcion}, \texttt{nombreFranquicia} y \texttt{creador} (\texttt{xsd:string}).
+\end{itemize}
+
+La ontolog\'ia se instanci\'o con \textbf{21 individuos nombrados} (\texttt{owl:NamedIndividual}): 5 videojuegos (\emph{Breath of the Wild}, \emph{Tears of the Kingdom}, \emph{Elden Ring}, \emph{Hollow Knight}, \emph{The Witcher 3}), 4 estudios, 4 distribuidoras, 3 plataformas, 3 g\'eneros y 2 franquicias.
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.72\textwidth]{capturas/02-grafo-ontologia.png}
+  \caption{Visualizaci\'on de clases y relaciones de la ontolog\'ia \texttt{videojuegos.owl} en Prot\'eg\'e.}
+\end{figure}
+
+% ================= 8. REPRESENTACION RDF =================
+\section{Representaci\'on de Datos mediante RDF}
+
+Todos los datos del dominio se serializaron en \textbf{RDF/Turtle} (\texttt{videojuegos.ttl}), siguiendo el modelo de grafo dirigido basado en triples $(\text{Sujeto}, \text{Predicado}, \text{Objeto})$.
+
+\subsection{Estructura de URI y Espacio de Nombres}
+Cada recurso posee una URI \'unica bajo el prefijo \texttt{vg:} (\nolinkurl{http://ejemplo.org/ontologia/videojuegos#}), evitando colisiones y permitiendo referenciar cualquier entidad de forma inequ\'ivoca. Se reutilizaron adem\'as prefijos est\'andar: \texttt{rdf:}, \texttt{rdfs:} (\texttt{rdfs:label}, \texttt{rdfs:comment}), \texttt{owl:} (\texttt{owl:NamedIndividual}), \texttt{xsd:} y \texttt{dc:} (\emph{Dublin Core} \texttt{dc:description}).
+
+\subsection{Anatom\'ia de los Triples y Ejemplo Real}
+En Turtle, los triples que comparten el mismo sujeto se agrupan separando predicados con punto y coma (\texttt{;}) y m\'ultiples objetos con coma (\texttt{,}). Por ejemplo, para \texttt{vg:EldenRing}:
+
+\begin{lstlisting}
+vg:EldenRing a owl:NamedIndividual , vg:Videojuego ;
+    rdfs:label "Elden Ring" ;
+    vg:titulo "Elden Ring" ;
+    vg:anioLanzamiento 2022 ;
+    vg:clasificacionESRB "M" ;
+    vg:puntuacionMetacritic "96.0"^^xsd:float ;
+    vg:esDesarrolladoPor vg:FromSoftware ;
+    vg:esPublicadoPor vg:BandaiNamco ;
+    vg:estaDisponibleEn vg:PC , vg:PlayStation5 ;
+    vg:perteneceAGenero vg:RPG .
+\end{lstlisting}
+
+Este bloque genera autom\'aticamente 12 triples RDF coherentes con las restricciones de dominio y rango de la ontolog\'ia. En total, el archivo \texttt{videojuegos.ttl} contiene \textbf{254 triples base}, y al fusionarse con \texttt{enlaces\_alineacion.ttl} el grafo alcanza \textbf{270 triples}.
+
+% ================= 9. ALINEACION DE ESQUEMAS =================
+\section{Alineaci\'on de Esquemas y Vinculaci\'on de Datos}
+
+Para evitar crear un grafo aislado, en \texttt{enlaces\_alineacion.ttl} se aplic\'o \emph{Schema Alignment} hacia \textbf{Schema.org} (\texttt{schema:}) y \textbf{DBpedia Ontology} (\texttt{dbo:}), adem\'as de \emph{Data Linking} hacia \textbf{Wikidata} (\texttt{wd:}). Las relaciones no se eligieron por simple parecido de nombres, sino con criterio ontol\'ogico estricto:
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.25em]
+  \item \textbf{Equivalencia exacta de clases (\texttt{owl:equivalentClass}):}
+  \begin{itemize}
+    \item \texttt{vg:Videojuego owl:equivalentClass schema:VideoGame, dbo:VideoGame} \\
+    \emph{Justificaci\'on:} Los tres conceptos denotan exactamente el mismo conjunto de obras interactivas digitales; cualquier instancia de \texttt{vg:Videojuego} es l\'ogicamente un \texttt{schema:VideoGame}.
+    \item \texttt{vg:Genero owl:equivalentClass dbo:Genre .} (categor\'ia de obra art\'istica/digital).
+  \end{itemize}
+  \item \textbf{Subsumci\'on jer\'arquica (\texttt{rdfs:subClassOf}) en lugar de equivalencia:}
+  \begin{itemize}
+    \item \texttt{vg:EstudioDesarrollador rdfs:subClassOf schema:Organization .}
+    \item \texttt{vg:Distribuidora rdfs:subClassOf schema:Organization .}
+    \item \texttt{vg:Franquicia rdfs:subClassOf schema:CreativeWorkSeries .} \\
+    \emph{Justificaci\'on:} Declarar \texttt{owl:equivalentClass} con \texttt{schema:Organization} ser\'ia un \textbf{error sem\'antico}, ya que toda distribuidora de videojuegos es una organizaci\'on, pero no toda organizaci\'on del mundo (ej. un hospital o banco) es una distribuidora de videojuegos. Por eso corresponde \texttt{rdfs:subClassOf}.
+  \end{itemize}
+  \item \textbf{Equivalencia de propiedades (\texttt{owl:equivalentProperty}):}
+  \begin{itemize}
+    \item \texttt{vg:esPublicadoPor owl:equivalentProperty schema:publisher .}
+    \item \texttt{vg:estaDisponibleEn owl:equivalentProperty schema:gamePlatform .}
+    \item \texttt{vg:titulo owl:equivalentProperty schema:name .}
+  \end{itemize}
+  \item \textbf{Vinculaci\'on de identidad de instancias (\texttt{owl:sameAs}):} Se verificaron manualmente 7 identificadores reales en Wikidata para enlazar 5 videojuegos y 2 compa\~n\'ias: \texttt{wd:Q17185964} (Breath of the Wild), \texttt{wd:Q64577191} (Tears of the Kingdom), \texttt{wd:Q64826862} (Elden Ring), \texttt{wd:Q29300592} (Hollow Knight), \texttt{wd:Q4267401} (The Witcher 3), \texttt{wd:Q2414469} (FromSoftware) y \texttt{wd:Q8093} (Nintendo).
+\end{enumerate}
+
+% ================= 10. CONSULTAS SPARQL =================
+\section{Consultas SPARQL Implementadas}
+
+Se implementaron \textbf{6 consultas SPARQL} en la carpeta \texttt{queries/}, cubriendo filtrado (\texttt{FILTER}), patrones opcionales (\texttt{OPTIONAL}), agregaci\'on (\texttt{GROUP BY}, \texttt{COUNT}, \texttt{AVG}), uni\'on (\texttt{UNION}), verificaci\'on booleana (\texttt{ASK}) y transformaci\'on de grafos (\texttt{CONSTRUCT}).
+
+\subsection{Consulta 1: B\'usqueda multicriterio (\texttt{SELECT + FILTER})}
+\textbf{Prop\'osito:} Recuperar t\'itulos con puntuaci\'on Metacritic $\ge 90.0$, cruzando estudio, distribuidora y g\'enero mediante navegaci\'on de propiedades (\emph{property paths}).
+\begin{lstlisting}
+PREFIX vg: <http://ejemplo.org/ontologia/videojuegos#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?titulo ?anio ?score ?estudio ?distribuidora ?genero
+WHERE {
+    ?j a vg:Videojuego ; vg:titulo ?titulo ; vg:anioLanzamiento ?anio ;
+       vg:puntuacionMetacritic ?score ;
+       vg:esDesarrolladoPor/rdfs:label ?estudio ;
+       vg:esPublicadoPor/rdfs:label ?distribuidora ;
+       vg:perteneceAGenero/rdfs:label ?genero .
+    FILTER(?score >= 90.0)
+} ORDER BY DESC(?score) ?titulo
+\end{lstlisting}
+\textbf{Resultado:} 6 filas ordenadas desde \emph{Breath of the Wild} (97.0) hasta \emph{Hollow Knight} (90.0, aparece en 2 filas por pertenecer a dos g\'eneros).
+
+\subsection{Consulta 2: Franquicias y secuelas (\texttt{SELECT + OPTIONAL})}
+\textbf{Prop\'osito:} Listar todos los videojuegos mostrando su franquicia y el juego original del que son secuela cuando existan, sin excluir t\'itulos independientes como \emph{Elden Ring}.
+\begin{lstlisting}
+PREFIX vg: <http://ejemplo.org/ontologia/videojuegos#>
+SELECT ?titulo ?anio ?franquicia ?original
+WHERE {
+    ?j a vg:Videojuego ; vg:titulo ?titulo ; vg:anioLanzamiento ?anio .
+    OPTIONAL { ?j vg:formaParteDe/vg:nombreFranquicia ?franquicia . }
+    OPTIONAL { ?j vg:esSecuelaDe/vg:titulo ?original . }
+} ORDER BY ?titulo
+\end{lstlisting}
+\textbf{Resultado:} 5 filas; evidencia que \emph{Tears of the Kingdom} pertenece a \emph{The Legend of Zelda} y es secuela de \emph{Breath of the Wild}.
+
+\subsection{Consulta 3: Estad\'isticas por g\'enero (\texttt{GROUP BY + COUNT + AVG})}
+\textbf{Prop\'osito:} Calcular la cantidad de videojuegos distintos y el promedio Metacritic agrupado por g\'enero.
+\begin{lstlisting}
+PREFIX vg: <http://ejemplo.org/ontologia/videojuegos#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?genero (COUNT(DISTINCT ?j) AS ?totalJuegos)
+       (ROUND(AVG(?score) * 10) / 10 AS ?promedioMetacritic)
+WHERE {
+    ?j a vg:Videojuego ; vg:perteneceAGenero ?g ; vg:puntuacionMetacritic ?score .
+    ?g rdfs:label ?genero .
+} GROUP BY ?genero ORDER BY DESC(?promedioMetacritic)
+\end{lstlisting}
+\textbf{Resultado:} \emph{RPG} (2 juegos, promedio 94.5), \emph{Acci\'on-Aventura} (3 juegos, 94.3) y \emph{Metroidvania} (1 juego, 90.0).
+
+\subsection{Consulta 4: Correspondencias de alineaci\'on (\texttt{SELECT + UNION + BIND})}
+\textbf{Prop\'osito:} Inspeccionar todos los enlaces externos (\texttt{owl:equivalentClass}, \texttt{owl:equivalentProperty}, \texttt{rdfs:subClassOf}, \texttt{owl:sameAs}).
+\begin{lstlisting}
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?local ?relacion ?externo WHERE {
+    { ?local owl:equivalentClass ?externo . BIND("owl:equivalentClass" AS ?relacion) }
+    UNION { ?local owl:equivalentProperty ?externo . BIND("owl:equivalentProperty" AS ?relacion) }
+    UNION { ?local rdfs:subClassOf ?externo . BIND("rdfs:subClassOf" AS ?relacion) }
+    UNION { ?local owl:sameAs ?externo . BIND("owl:sameAs" AS ?relacion) }
+} ORDER BY ?relacion ?local
+\end{lstlisting}
+\textbf{Resultado:} 16 triples de interoperabilidad entre el esquema local, Schema.org, DBpedia y Wikidata.
+
+\subsection{Consulta 5: Verificaci\'on booleana (\texttt{ASK})}
+\textbf{Prop\'osito:} Comprobar si \emph{Tears of the Kingdom} est\'a registrado como secuela de \emph{Breath of the Wild} con puntuaci\'on $\ge 95$.
+\begin{lstlisting}
+PREFIX vg: <http://ejemplo.org/ontologia/videojuegos#>
+ASK {
+    vg:TheLegendOfZeldaTOTK vg:esSecuelaDe vg:TheLegendOfZeldaBOTW ;
+                            vg:puntuacionMetacritic ?score .
+    FILTER(?score >= 95.0)
+}
+\end{lstlisting}
+\textbf{Resultado:} \texttt{True}.
+
+\subsection{Consulta 6: Proyecci\'on a Schema.org (\texttt{CONSTRUCT})}
+\textbf{Prop\'osito:} Generar un nuevo grafo RDF interoperable utilizando exclusivamente el vocabulario \texttt{schema:} y conservar los enlaces \texttt{owl:sameAs}.
+\begin{lstlisting}
+PREFIX vg: <http://ejemplo.org/ontologia/videojuegos#>
+PREFIX schema: <https://schema.org/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+CONSTRUCT { ?j a schema:VideoGame ; schema:name ?titulo ; schema:publisher ?pub ; owl:sameAs ?wd . }
+WHERE {
+    ?j a vg:Videojuego ; vg:titulo ?titulo ; vg:esPublicadoPor/rdfs:label ?pub .
+    OPTIONAL { ?j owl:sameAs ?wd . }
+}
+\end{lstlisting}
+\textbf{Resultado:} Nuevo grafo Turtle v\'alido de \textbf{20 triples}.
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/05-app-sparql.png}
+  \caption{Ejecuci\'on en vivo de las consultas SPARQL desde la aplicaci\'on web React.}
+\end{figure}
+
+% ================= 11. INTEGRACION EXTERNA =================
+\section{Integraci\'on de la Fuente Externa (Wikidata SPARQL)}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=0.25em]
+  \item \textbf{Fuente externa utilizada:} \emph{Endpoint} SPARQL oficial de \textbf{Wikidata} (\url{https://query.wikidata.org/sparql}), sin necesidad de credenciales privadas.
+  \item \textbf{Informaci\'on que proporciona:} Descripci\'on en espa\~nol (\texttt{schema:description}), fecha exacta de publicaci\'on (\texttt{wdt:P577}), director(es) (\texttt{wdt:P57}), compositor(es) musicales (\texttt{wdt:P86}), sitio web oficial (\texttt{wdt:P856}) y premios recibidos (\texttt{wdt:P166}).
+  \item \textbf{C\'omo se realiza la consulta:} Al seleccionar un videojuego en la app, el backend consulta el grafo RDF local para obtener su objeto \texttt{owl:sameAs} (ej. \texttt{wd:Q17185964} para \emph{Breath of the Wild}) y construye din\'amicamente una consulta SPARQL con \texttt{BIND(wd:Q... AS ?item)} y cl\'ausulas \texttt{OPTIONAL} + \texttt{GROUP\_CONCAT}, envi\'andola por HTTP GET con la librer\'ia \texttt{requests}.
+  \item \textbf{Procesamiento y relaci\'on con datos propios:} El JSON devuelto por Wikidata se limpia (deduplicando etiquetas biling\"ues) y se fusiona en un objeto unificado junto con los atributos locales (estudio, distribuidora, g\'eneros, plataformas y puntuaci\'on Metacritic), demostrando c\'omo \texttt{owl:sameAs} conecta dos grafos independientes.
+\end{itemize}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/06-app-wikidata.png}
+  \caption{Evidencia de integraci\'on en vivo: datos RDF locales (izquierda) enriquecidos con Wikidata (derecha).}
+\end{figure}
+
+% ================= 12. APLICACION =================
+\section{Descripci\'on y Funcionamiento de la Aplicaci\'on}
+
+La aplicaci\'on web combina un backend ligero en Python (\texttt{backend/app.py} sobre \texttt{ThreadingHTTPServer} + \texttt{rdflib}) con una interfaz moderna en \textbf{React + Vite} (\texttt{frontend/src/App.jsx}). Presenta cuatro pesta\~nas principales:
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.2em]
+  \item \textbf{Cat\'alogo RDF:} Muestra los KPIs del grafo (270 triples, 6 clases, 22 propiedades, 16 enlaces), tarjetas por videojuego, filtro por g\'enero y bot\'on directo para integrar con Wikidata.
+  \item \textbf{Consultas SPARQL:} Selector de las 6 consultas predefinidas, editor SPARQL en vivo y visualizador adaptativo (tabla para \texttt{SELECT}, indicador booleano para \texttt{ASK} y bloque Turtle para \texttt{CONSTRUCT}).
+  \item \textbf{Integraci\'on Wikidata:} Comparaci\'on lado a lado entre los triples locales y los datos recuperados en vivo desde Wikidata, m\'as el registro unificado.
+  \item \textbf{Ontolog\'ia y Alineaci\'on:} Listado de clases, propiedades de objeto (dominio $\rightarrow$ rango) y tabla completa de correspondencias sem\'anticas.
+\end{enumerate}
+
+\begin{figure}[ht!]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{capturas/04-app-catalogo.png}\\[0.25em]
+    {\footnotesize (a) Pesta\~na de Cat\'alogo RDF con filtro por g\'enero.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{capturas/07-app-ontologia.png}\\[0.25em]
+    {\footnotesize (b) Explorador de Ontolog\'ia OWL y Alineaci\'on.}
+  \end{minipage}
+  \caption{Vistas de la aplicaci\'on React para exploraci\'on sem\'antica.}
+\end{figure}
+
+% ================= 13. PRUEBAS Y RESULTADOS =================
+\section{Pruebas y Resultados Obtenidos}
+
+Se ejecutaron pruebas unitarias sobre el grafo RDF, pruebas de integraci\'on HTTP con Wikidata y validaci\'on automatizada en navegador real (Chromium mediante Playwright) verificando cero errores de JavaScript o consola.
+
+\begin{table}[ht!]
+\centering
+\caption{Matriz de pruebas ejecutadas y resultados verificados.}
+\vspace{0.25em}
+\small
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.8cm}}
+\toprule
+\textbf{N\textsuperscript{o}} & \textbf{Componente} & \textbf{Caso de prueba ejecutado} & \textbf{Resultado} \\
+\midrule
+1 & Carga RDF/OWL & Parseo de \texttt{videojuegos.ttl}, exportaci\'on a \texttt{videojuegos.owl} y carga de \texttt{enlaces\_alineacion.ttl}. & \textbf{Exitoso.} 254 triples base / 270 totales sin errores. \\
+2 & Motor SPARQL & Ejecuci\'on de las 6 consultas (\texttt{SELECT}, \texttt{OPTIONAL}, \texttt{GROUP BY}, \texttt{UNION}, \texttt{ASK}, \texttt{CONSTRUCT}). & \textbf{Exitoso.} Todas devuelven resultados esperados. \\
+3 & Endpoint Wikidata & Consulta HTTP en vivo para \texttt{wd:Q64826862} (\emph{Elden Ring}) y \texttt{wd:Q17185964} (\emph{BOTW}). & \textbf{Exitoso.} HTTP 200 con directores, fechas y premios. \\
+4 & Interfaz React & Navegaci\'on por las 4 pesta\~nas en Chromium headless con backend activo en puerto 8000. & \textbf{Exitoso.} 0 errores de consola (\texttt{pageerror: []}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ================= 14. CONCLUSIONES =================
+\section{Conclusiones}
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.25em]
+  \item El modelado mediante una ontolog\'ia OWL 2 y datos en RDF/Turtle permiti\'o representar de forma expl\'icita y verificable las relaciones del dominio de videojuegos, evitando la rigidez de esquemas tabulares aislados.
+  \item La alineaci\'on sem\'antica diferenciando equivalencias exactas (\texttt{owl:equivalentClass}) de relaciones de especializaci\'on (\texttt{rdfs:subClassOf}) garantiz\'o rigor ontol\'ogico al mapear hacia \emph{Schema.org} y \emph{DBpedia}.
+  \item Las seis consultas SPARQL implementadas demostraron la potencia del lenguaje tanto para recuperar informaci\'on filtrada o agregada como para validar restricciones (\texttt{ASK}) y transformar esquemas (\texttt{CONSTRUCT}).
+  \item La vinculaci\'on de entidades mediante \texttt{owl:sameAs} hacia el \emph{endpoint} SPARQL de Wikidata permiti\'o enriquecer el cat\'alogo local en tiempo real dentro de una aplicaci\'on web React + Python funcional y extensible.
+\end{enumerate}
+
+% ================= 15. REFERENCIAS =================
+\section{Referencias Bibliogr\'aficas}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=0.25em]
+  \item W3C. (2014). \emph{RDF 1.1 Turtle: Terse RDF Triple Language}. World Wide Web Consortium. \url{https://www.w3.org/TR/turtle/}
+  \item W3C. (2012). \emph{OWL 2 Web Ontology Language Document Overview (Second Edition)}. World Wide Web Consortium. \url{https://www.w3.org/TR/owl2-overview/}
+  \item W3C. (2013). \emph{SPARQL 1.1 Query Language}. World Wide Web Consortium. \url{https://www.w3.org/TR/sparql11-query/}
+  \item RDFLib Team. (2024). \emph{RDFLib Documentation}. \url{https://rdflib.readthedocs.io/}
+  \item Wikidata. (2026). \emph{Wikidata Query Service (SPARQL Endpoint)}. Wikimedia Foundation. \url{https://query.wikidata.org/}
+  \item Schema.org. (2026). \emph{VideoGame Schema Specification}. \url{https://schema.org/VideoGame}
+\end{itemize}
+
+\end{document}
