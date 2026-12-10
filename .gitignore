@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+frontend/node_modules/
+frontend/dist/
+*.aux
+*.log
+*.out
+*.toc
+GUION_VIDEO.md
