@@ -1,0 +1,7 @@
+PREFIX vg: <http://ejemplo.org/ontologia/videojuegos#>
+
+ASK {
+    vg:TheLegendOfZeldaTOTK vg:esSecuelaDe vg:TheLegendOfZeldaBOTW ;
+                            vg:puntuacionMetacritic ?score .
+    FILTER(?score >= 95.0)
+}

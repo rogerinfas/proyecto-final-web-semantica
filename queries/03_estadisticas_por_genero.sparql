@@ -1,0 +1,12 @@
+PREFIX vg: <http://ejemplo.org/ontologia/videojuegos#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?genero (COUNT(DISTINCT ?j) AS ?totalJuegos) (ROUND(AVG(?score) * 10) / 10 AS ?promedioMetacritic)
+WHERE {
+    ?j a vg:Videojuego ;
+       vg:perteneceAGenero ?g ;
+       vg:puntuacionMetacritic ?score .
+    ?g rdfs:label ?genero .
+}
+GROUP BY ?genero
+ORDER BY DESC(?promedioMetacritic) DESC(?totalJuegos)

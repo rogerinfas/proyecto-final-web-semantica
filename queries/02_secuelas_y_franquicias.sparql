@@ -1,0 +1,15 @@
+PREFIX vg: <http://ejemplo.org/ontologia/videojuegos#>
+
+SELECT ?titulo ?anio ?franquicia ?original
+WHERE {
+    ?j a vg:Videojuego ;
+       vg:titulo ?titulo ;
+       vg:anioLanzamiento ?anio .
+    OPTIONAL {
+        ?j vg:formaParteDe/vg:nombreFranquicia ?franquicia .
+    }
+    OPTIONAL {
+        ?j vg:esSecuelaDe/vg:titulo ?original .
+    }
+}
+ORDER BY ?titulo

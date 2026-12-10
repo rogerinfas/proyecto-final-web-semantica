@@ -1,0 +1,14 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?local ?relacion ?externo
+WHERE {
+    { ?local owl:equivalentClass ?externo . BIND("owl:equivalentClass" AS ?relacion) }
+    UNION
+    { ?local owl:equivalentProperty ?externo . BIND("owl:equivalentProperty" AS ?relacion) }
+    UNION
+    { ?local rdfs:subClassOf ?externo . BIND("rdfs:subClassOf" AS ?relacion) }
+    UNION
+    { ?local owl:sameAs ?externo . BIND("owl:sameAs" AS ?relacion) }
+}
+ORDER BY ?relacion ?local

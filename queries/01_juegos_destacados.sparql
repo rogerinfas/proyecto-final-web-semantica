@@ -1,0 +1,15 @@
+PREFIX vg: <http://ejemplo.org/ontologia/videojuegos#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?titulo ?anio ?score ?estudio ?distribuidora ?genero
+WHERE {
+    ?j a vg:Videojuego ;
+       vg:titulo ?titulo ;
+       vg:anioLanzamiento ?anio ;
+       vg:puntuacionMetacritic ?score ;
+       vg:esDesarrolladoPor/rdfs:label ?estudio ;
+       vg:esPublicadoPor/rdfs:label ?distribuidora ;
+       vg:perteneceAGenero/rdfs:label ?genero .
+    FILTER(?score >= 90.0)
+}
+ORDER BY DESC(?score) ?titulo
