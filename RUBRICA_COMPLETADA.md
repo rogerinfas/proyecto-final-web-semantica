@@ -6,7 +6,8 @@
 - Favio Andre Solorzano Vilca
 - Roger Euclides Infa Sanchez
 
-**Repositorio GitHub:** `https://github.com/rogerinfas/proyecto-final-web-semantica`
+**Repositorio GitHub:** `https://github.com/rogerinfas/proyecto-final-web-semantica`  
+**Video Demostrativo:** `https://drive.google.com/drive/folders/1vNUES4uhvvPYVlSLKSFvWu_RmJdHyQaG?usp=sharing`
 
 | Criterio | Nivel | Puntaje | Evidencia en el Proyecto |
 | :--- | :---: | :---: | :--- |
